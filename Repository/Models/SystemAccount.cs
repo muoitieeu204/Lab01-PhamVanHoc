@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -8,6 +9,7 @@ namespace Repository.Models
 {
     public class SystemAccount
     {
+        [Key]
         public Guid AccountID { get; set; } 
         public string? AccountName { get; set; }
         public string? Email { get; set; }
