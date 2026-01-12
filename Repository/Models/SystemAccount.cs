@@ -16,7 +16,7 @@ namespace Repository.Models
         public int Role{ get; set; }
         public string? AccountPassword { get; set; }
 
-        public virtual ICollection<NewsArticle> NewsArticles { get; set; }
+        //public virtual ICollection<NewsArticle> NewsArticles { get; set; }
 
     }
 }
