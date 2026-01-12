@@ -10,7 +10,7 @@ namespace Repository.Models
     public class SystemAccount
     {
         [Key]
-        public Guid AccountID { get; set; } 
+        public int AccountID { get; set; } 
         public string? AccountName { get; set; }
         public string? Email { get; set; }
         public int Role{ get; set; }

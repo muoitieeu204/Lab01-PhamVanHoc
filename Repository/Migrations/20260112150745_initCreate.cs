@@ -3,10 +3,10 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
-namespace Repository.Migrations
+namespace Lab01.Repository.Migrations
 {
     /// <inheritdoc />
-    public partial class init : Migration
+    public partial class initCreate : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -15,10 +15,11 @@ namespace Repository.Migrations
                 name: "Categories",
                 columns: table => new
                 {
-                    CategoryID = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    CategoryID = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
                     CategoryName = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     CategoryDescription = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    ParentCategoryID = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
+                    ParentCategoryID = table.Column<int>(type: "int", nullable: false),
                     isActive = table.Column<bool>(type: "bit", nullable: false)
                 },
                 constraints: table =>
@@ -36,7 +37,8 @@ namespace Repository.Migrations
                 name: "SystemAccounts",
                 columns: table => new
                 {
-                    AccountID = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    AccountID = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
                     AccountName = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     Email = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     Role = table.Column<int>(type: "int", nullable: false),
@@ -51,7 +53,8 @@ namespace Repository.Migrations
                 name: "Tags",
                 columns: table => new
                 {
-                    TagID = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    TagID = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
                     TagName = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     Note = table.Column<string>(type: "nvarchar(max)", nullable: true)
                 },
@@ -61,43 +64,44 @@ namespace Repository.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "NewsArticle",
+                name: "NewsArticles",
                 columns: table => new
                 {
-                    NewsArticleID = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    NewsArticleID = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
                     NewsTitle = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     HeadLine = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     CreatedDate = table.Column<DateTime>(type: "datetime2", nullable: false),
                     NewsContent = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     NewsSource = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    CategoryID = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    CategoryID = table.Column<int>(type: "int", nullable: false),
                     NewsStatus = table.Column<bool>(type: "bit", nullable: false),
-                    CreatedById = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    UpdatedById = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    CreatedById = table.Column<int>(type: "int", nullable: false),
+                    UpdatedById = table.Column<int>(type: "int", nullable: false),
                     ModifiedDate = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    SystemAccountAccountID = table.Column<Guid>(type: "uniqueidentifier", nullable: true)
+                    SystemAccountAccountID = table.Column<int>(type: "int", nullable: true)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_NewsArticle", x => x.NewsArticleID);
+                    table.PrimaryKey("PK_NewsArticles", x => x.NewsArticleID);
                     table.ForeignKey(
-                        name: "FK_NewsArticle_Categories_CategoryID",
+                        name: "FK_NewsArticles_Categories_CategoryID",
                         column: x => x.CategoryID,
                         principalTable: "Categories",
                         principalColumn: "CategoryID",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
-                        name: "FK_NewsArticle_SystemAccounts_CreatedById",
+                        name: "FK_NewsArticles_SystemAccounts_CreatedById",
                         column: x => x.CreatedById,
                         principalTable: "SystemAccounts",
                         principalColumn: "AccountID");
                     table.ForeignKey(
-                        name: "FK_NewsArticle_SystemAccounts_SystemAccountAccountID",
+                        name: "FK_NewsArticles_SystemAccounts_SystemAccountAccountID",
                         column: x => x.SystemAccountAccountID,
                         principalTable: "SystemAccounts",
                         principalColumn: "AccountID");
                     table.ForeignKey(
-                        name: "FK_NewsArticle_SystemAccounts_UpdatedById",
+                        name: "FK_NewsArticles_SystemAccounts_UpdatedById",
                         column: x => x.UpdatedById,
                         principalTable: "SystemAccounts",
                         principalColumn: "AccountID");
@@ -107,16 +111,16 @@ namespace Repository.Migrations
                 name: "NewsTags",
                 columns: table => new
                 {
-                    NewsArticleID = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    TagID = table.Column<Guid>(type: "uniqueidentifier", nullable: false)
+                    NewsArticleID = table.Column<int>(type: "int", nullable: false),
+                    TagID = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_NewsTags", x => new { x.NewsArticleID, x.TagID });
                     table.ForeignKey(
-                        name: "FK_NewsTags_NewsArticle_NewsArticleID",
+                        name: "FK_NewsTags_NewsArticles_NewsArticleID",
                         column: x => x.NewsArticleID,
-                        principalTable: "NewsArticle",
+                        principalTable: "NewsArticles",
                         principalColumn: "NewsArticleID",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
@@ -133,23 +137,23 @@ namespace Repository.Migrations
                 column: "ParentCategoryID");
 
             migrationBuilder.CreateIndex(
-                name: "IX_NewsArticle_CategoryID",
-                table: "NewsArticle",
+                name: "IX_NewsArticles_CategoryID",
+                table: "NewsArticles",
                 column: "CategoryID");
 
             migrationBuilder.CreateIndex(
-                name: "IX_NewsArticle_CreatedById",
-                table: "NewsArticle",
+                name: "IX_NewsArticles_CreatedById",
+                table: "NewsArticles",
                 column: "CreatedById");
 
             migrationBuilder.CreateIndex(
-                name: "IX_NewsArticle_SystemAccountAccountID",
-                table: "NewsArticle",
+                name: "IX_NewsArticles_SystemAccountAccountID",
+                table: "NewsArticles",
                 column: "SystemAccountAccountID");
 
             migrationBuilder.CreateIndex(
-                name: "IX_NewsArticle_UpdatedById",
-                table: "NewsArticle",
+                name: "IX_NewsArticles_UpdatedById",
+                table: "NewsArticles",
                 column: "UpdatedById");
 
             migrationBuilder.CreateIndex(
@@ -165,7 +169,7 @@ namespace Repository.Migrations
                 name: "NewsTags");
 
             migrationBuilder.DropTable(
-                name: "NewsArticle");
+                name: "NewsArticles");
 
             migrationBuilder.DropTable(
                 name: "Tags");

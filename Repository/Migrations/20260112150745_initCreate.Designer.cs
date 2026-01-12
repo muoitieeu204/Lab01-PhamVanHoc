@@ -9,11 +9,11 @@ using Repository.Models;
 
 #nullable disable
 
-namespace Repository.Migrations
+namespace Lab01.Repository.Migrations
 {
     [DbContext(typeof(FUNewsManagementSystemDBContext))]
-    [Migration("20260112124456_init")]
-    partial class init
+    [Migration("20260112150745_initCreate")]
+    partial class initCreate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -27,9 +27,11 @@ namespace Repository.Migrations
 
             modelBuilder.Entity("Repository.Models.Category", b =>
                 {
-                    b.Property<Guid>("CategoryID")
+                    b.Property<int>("CategoryID")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("CategoryID"));
 
                     b.Property<string>("CategoryDescription")
                         .HasColumnType("nvarchar(max)");
@@ -37,8 +39,8 @@ namespace Repository.Migrations
                     b.Property<string>("CategoryName")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<Guid?>("ParentCategoryID")
-                        .HasColumnType("uniqueidentifier");
+                    b.Property<int>("ParentCategoryID")
+                        .HasColumnType("int");
 
                     b.Property<bool>("isActive")
                         .HasColumnType("bit");
@@ -52,15 +54,17 @@ namespace Repository.Migrations
 
             modelBuilder.Entity("Repository.Models.NewsArticle", b =>
                 {
-                    b.Property<Guid>("NewsArticleID")
+                    b.Property<int>("NewsArticleID")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
+                        .HasColumnType("int");
 
-                    b.Property<Guid>("CategoryID")
-                        .HasColumnType("uniqueidentifier");
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("NewsArticleID"));
 
-                    b.Property<Guid>("CreatedById")
-                        .HasColumnType("uniqueidentifier");
+                    b.Property<int>("CategoryID")
+                        .HasColumnType("int");
+
+                    b.Property<int>("CreatedById")
+                        .HasColumnType("int");
 
                     b.Property<DateTime>("CreatedDate")
                         .HasColumnType("datetime2");
@@ -83,11 +87,11 @@ namespace Repository.Migrations
                     b.Property<string>("NewsTitle")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<Guid?>("SystemAccountAccountID")
-                        .HasColumnType("uniqueidentifier");
+                    b.Property<int?>("SystemAccountAccountID")
+                        .HasColumnType("int");
 
-                    b.Property<Guid>("UpdatedById")
-                        .HasColumnType("uniqueidentifier");
+                    b.Property<int>("UpdatedById")
+                        .HasColumnType("int");
 
                     b.HasKey("NewsArticleID");
 
@@ -99,16 +103,16 @@ namespace Repository.Migrations
 
                     b.HasIndex("UpdatedById");
 
-                    b.ToTable("NewsArticle");
+                    b.ToTable("NewsArticles");
                 });
 
             modelBuilder.Entity("Repository.Models.NewsTag", b =>
                 {
-                    b.Property<Guid>("NewsArticleID")
-                        .HasColumnType("uniqueidentifier");
+                    b.Property<int>("NewsArticleID")
+                        .HasColumnType("int");
 
-                    b.Property<Guid>("TagID")
-                        .HasColumnType("uniqueidentifier");
+                    b.Property<int>("TagID")
+                        .HasColumnType("int");
 
                     b.HasKey("NewsArticleID", "TagID");
 
@@ -119,9 +123,11 @@ namespace Repository.Migrations
 
             modelBuilder.Entity("Repository.Models.SystemAccount", b =>
                 {
-                    b.Property<Guid>("AccountID")
+                    b.Property<int>("AccountID")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("AccountID"));
 
                     b.Property<string>("AccountName")
                         .HasColumnType("nvarchar(max)");
@@ -142,9 +148,11 @@ namespace Repository.Migrations
 
             modelBuilder.Entity("Repository.Models.Tag", b =>
                 {
-                    b.Property<Guid>("TagID")
+                    b.Property<int>("TagID")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("TagID"));
 
                     b.Property<string>("Note")
                         .HasColumnType("nvarchar(max)");
@@ -162,7 +170,8 @@ namespace Repository.Migrations
                     b.HasOne("Repository.Models.Category", "ParentCategory")
                         .WithMany("ChildCategory")
                         .HasForeignKey("ParentCategoryID")
-                        .OnDelete(DeleteBehavior.Restrict);
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
 
                     b.Navigation("ParentCategory");
                 });

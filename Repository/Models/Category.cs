@@ -10,10 +10,10 @@ namespace Repository.Models
     public class Category
     {
         [Key]
-        public Guid CategoryID { get; set; }
+        public int CategoryID { get; set; }
         public string? CategoryName { get; set; }
         public string? CategoryDescription { get; set; }
-        public Guid? ParentCategoryID { get; set; }
+        public int ParentCategoryID { get; set; }
         public Boolean isActive { get; set; }
 
         public virtual Category ParentCategory { get; set; }

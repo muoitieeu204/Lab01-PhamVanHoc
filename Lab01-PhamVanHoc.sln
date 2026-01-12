@@ -3,14 +3,14 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.14.36616.10
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Repository", "Repository\Repository.csproj", "{8743D17D-CD5F-433B-BF9E-5493850DB3E3}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lab01.Repository", "Repository\Lab01.Repository.csproj", "{8743D17D-CD5F-433B-BF9E-5493850DB3E3}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Service", "Service\Service.csproj", "{D759C42E-12A1-438B-809C-C914FB633D4F}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lab01.Service", "Service\Lab01.Service.csproj", "{D759C42E-12A1-438B-809C-C914FB633D4F}"
 	ProjectSection(ProjectDependencies) = postProject
 		{8743D17D-CD5F-433B-BF9E-5493850DB3E3} = {8743D17D-CD5F-433B-BF9E-5493850DB3E3}
 	EndProjectSection
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "API", "API\API.csproj", "{F7D81B4D-6FCA-45FB-9ECF-C870C07692D1}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lab01.API", "API\Lab01.API.csproj", "{F7D81B4D-6FCA-45FB-9ECF-C870C07692D1}"
 	ProjectSection(ProjectDependencies) = postProject
 		{D759C42E-12A1-438B-809C-C914FB633D4F} = {D759C42E-12A1-438B-809C-C914FB633D4F}
 	EndProjectSection
