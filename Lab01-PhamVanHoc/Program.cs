@@ -1,4 +1,7 @@
 
+using Microsoft.EntityFrameworkCore;
+using Repository.Models;
+
 namespace Lab01_PhamVanHoc
 {
     public class Program
@@ -13,6 +16,9 @@ namespace Lab01_PhamVanHoc
             // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen();
+
+            builder.Services.AddDbContext<FUNewsManagementSystemDBContext>(options =>
+                options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
             var app = builder.Build();
 

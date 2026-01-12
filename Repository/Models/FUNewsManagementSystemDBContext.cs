@@ -10,13 +10,13 @@ namespace Repository.Models
 {
     public class FUNewsManagementSystemDBContext : DbContext
     {
-        public FUNewsManagementSystemDBContext(DbContextOptions<FUNewsManagementSystemDBContext> options) : base(options)
-        {
-            public DbSet<NewsTag> NewsTag { get; set; }
-        public DbSet<Tag> Tag { get; set; }
+        public FUNewsManagementSystemDBContext(DbContextOptions<FUNewsManagementSystemDBContext> options) : base(options) { }
+        public DbSet<NewsTag> NewsTags { get; set; }
+        public DbSet<Tag> Tags { get; set; }
         public DbSet<NewsArticle> NewsArticle { get; set; }
-        public DbSet<Category> Categorie { get; set; }
-        public DbSet<SystemAccount> SystemAccount { get; set; }
+        public DbSet<Category> Categories { get; set; }
+        public DbSet<SystemAccount> SystemAccounts { get; set; }
+
     }
 }
-}
+
