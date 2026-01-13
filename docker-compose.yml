@@ -1,0 +1,6 @@
+services:
+  lab01.api:
+    image: ${DOCKER_REGISTRY-}lab01api
+    build:
+      context: .
+      dockerfile: API/Dockerfile
