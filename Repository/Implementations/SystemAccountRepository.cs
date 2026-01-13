@@ -13,7 +13,7 @@ namespace Lab01.Repository.Implementations
     {
 
         public SystemAccountRepository(FUNewsManagementSystemDBContext context) : base(context) { }
-        public async Task<SystemAccount?> GetByEmail(string email)
+        public async Task<SystemAccount?> GetByEmailAsync(string email)
         {
             return await _dbSet.FirstOrDefaultAsync(x => x.Email == email);
         }

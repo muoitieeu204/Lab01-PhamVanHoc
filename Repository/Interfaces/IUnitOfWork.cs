@@ -10,8 +10,8 @@ namespace Lab01.Repository.Interfaces
     public interface IUnitOfWork : IDisposable
     {
         public ISystemAccountRepository SystemAccount { get;} 
-        public IGenericRepository<Category> Category { get;}
-        public IGenericRepository<NewsArticle> NewsArticle {  get;}
+        public ICategoryRepository Category { get;}
+        public INewsArticleRepository NewsArticle {  get;}
         public IGenericRepository<NewsTag> NewsTag {  get;}
         public IGenericRepository<Tag> Tag {  get;}
 

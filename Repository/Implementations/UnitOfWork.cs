@@ -12,21 +12,21 @@ namespace Lab01.Repository.Implementations
     {
         private readonly FUNewsManagementSystemDBContext _context;
         private ISystemAccountRepository _systemAccount;
-        private IGenericRepository<Category> _category;
-        private IGenericRepository<NewsArticle> _newsArticle;
+        private ICategoryRepository _category;
+        private INewsArticleRepository _newsArticle;
         private IGenericRepository<NewsTag> _newsTag;
         private IGenericRepository<Tag> _tag;
 
         public UnitOfWork(FUNewsManagementSystemDBContext context) => _context = context;
         public ISystemAccountRepository SystemAccount => _systemAccount ??= new SystemAccountRepository(_context);
 
-        public IGenericRepository<Category> Category => _category ??= new GenericRepository<Category>(_context);
+        public ICategoryRepository Category => _category ??= new Cate;
 
-        public IGenericRepository<NewsArticle> NewsArticle => throw new NotImplementedException();
+        public INewsArticleRepository NewsArticle => new NewsArticleRepository(_context);
 
-        public IGenericRepository<NewsTag> NewsTag => throw new NotImplementedException();
+        public IGenericRepository<NewsTag> NewsTag => new GenericRepository<NewsTag>(_context);
 
-        public IGenericRepository<Tag> Tag => throw new NotImplementedException();
+        public IGenericRepository<Tag> Tag => new GenericRepository<Tag>(_context);
 
         public void Dispose() // tắt, xóa UnitOfWork
         {

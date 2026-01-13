@@ -11,23 +11,22 @@ namespace Lab01.Service.Services
 {
     internal class UserService : IUserService
     {
-        private readonly IGenericRepository<SystemAccount> _systemAccRepository; // Repo này là sysAccount mượn Generic => nên tạo riêng sysAccountRepository cho Repo
         private IUnitOfWork _unitOfWork;
-        public UserService(IGenericRepository<SystemAccount> systemAccRepository, IUnitOfWork unitOfWork)
+        public UserService(IUnitOfWork unitOfWork)
         {
-            _systemAccRepository = systemAccRepository;
             _unitOfWork = unitOfWork;
         }
 
-        public Task<SystemAccount?> GetAccountByAccountID(int accountId)
+        public Task<SystemAccount?> GetAccountByAccountIDAsync(int accountId)
         {
             return _unitOfWork.SystemAccount.GetByIdAsync(accountId);
             //return _unitOfWork.SystemAccount.GetByEmail();
         }
 
-        public Task<IEnumerable<SystemAccount>> GetAllAccounts()
+        public Task<IEnumerable<SystemAccount>> GetAllAccountsAsync()
         {
             return _unitOfWork.SystemAccount.GetAllAsync();
         }
+
     }
 }
