@@ -15,6 +15,12 @@ namespace Lab01.Repository.Implementations
         protected readonly FUNewsManagementSystemDBContext _context;
         protected readonly DbSet<T> _dbSet;
 
+        public GenericRepository(FUNewsManagementSystemDBContext context)
+        {
+            _context = context;
+            _dbSet = _context.Set<T>();
+        }
+
         public Task<int> CountAsync(Expression<Func<T, bool>>? predicate = null)
         {
             if (predicate == null)
