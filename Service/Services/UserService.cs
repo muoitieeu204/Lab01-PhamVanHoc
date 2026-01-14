@@ -9,12 +9,24 @@ using System.Threading.Tasks;
 
 namespace Lab01.Service.Services
 {
-    internal class UserService : IUserService
+    public class UserService : IUserService
     {
         private IUnitOfWork _unitOfWork;
         public UserService(IUnitOfWork unitOfWork)
         {
             _unitOfWork = unitOfWork;
+        }
+
+        public async Task AddAsync(SystemAccount entity)
+        {
+            await _unitOfWork.SystemAccount.AddAsync(entity);
+            await _unitOfWork.SaveChangeAsync();
+        }
+
+        public async Task DeleteAsync(SystemAccount entity)
+        {
+            await _unitOfWork.SystemAccount.DeleteAsync(entity);
+            await _unitOfWork.SaveChangeAsync();
         }
 
         public Task<SystemAccount?> GetAccountByAccountIDAsync(int accountId)
@@ -28,5 +40,15 @@ namespace Lab01.Service.Services
             return _unitOfWork.SystemAccount.GetAllAsync();
         }
 
+        public Task<SystemAccount?> GetByIdAsync(int id)
+        {
+            return _unitOfWork.SystemAccount.GetByIdAsync(id);
+        }
+
+        public async Task UpdateAsync(SystemAccount entity)
+        {
+            await _unitOfWork.SystemAccount.UpdateAsync(entity);
+            await _unitOfWork.SaveChangeAsync();
+        }
     }
 }

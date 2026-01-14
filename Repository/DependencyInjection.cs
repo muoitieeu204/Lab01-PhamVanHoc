@@ -23,6 +23,8 @@ namespace Lab01.Repository
             //services.AddScoped<typeof(IGenericRepository), typeof(GenericRepository) > ();
             services.AddScoped<IUnitOfWork, UnitOfWork>();
             services.AddScoped<ISystemAccountRepository, SystemAccountRepository>();
+            services.AddScoped<ICategoryRepository, CategoryRepository>();
+            services.AddScoped<INewsArticleRepository, NewsArticleRepository>();
             return services;
         }
     }

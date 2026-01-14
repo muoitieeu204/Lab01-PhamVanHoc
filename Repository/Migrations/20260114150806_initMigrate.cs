@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace Lab01.Repository.Migrations
 {
     /// <inheritdoc />
-    public partial class initCreate : Migration
+    public partial class initMigrate : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -78,8 +78,7 @@ namespace Lab01.Repository.Migrations
                     NewsStatus = table.Column<bool>(type: "bit", nullable: false),
                     CreatedById = table.Column<int>(type: "int", nullable: false),
                     UpdatedById = table.Column<int>(type: "int", nullable: false),
-                    ModifiedDate = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    SystemAccountAccountID = table.Column<int>(type: "int", nullable: true)
+                    ModifiedDate = table.Column<DateTime>(type: "datetime2", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -93,11 +92,6 @@ namespace Lab01.Repository.Migrations
                     table.ForeignKey(
                         name: "FK_NewsArticles_SystemAccounts_CreatedById",
                         column: x => x.CreatedById,
-                        principalTable: "SystemAccounts",
-                        principalColumn: "AccountID");
-                    table.ForeignKey(
-                        name: "FK_NewsArticles_SystemAccounts_SystemAccountAccountID",
-                        column: x => x.SystemAccountAccountID,
                         principalTable: "SystemAccounts",
                         principalColumn: "AccountID");
                     table.ForeignKey(
@@ -145,11 +139,6 @@ namespace Lab01.Repository.Migrations
                 name: "IX_NewsArticles_CreatedById",
                 table: "NewsArticles",
                 column: "CreatedById");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_NewsArticles_SystemAccountAccountID",
-                table: "NewsArticles",
-                column: "SystemAccountAccountID");
 
             migrationBuilder.CreateIndex(
                 name: "IX_NewsArticles_UpdatedById",

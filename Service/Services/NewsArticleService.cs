@@ -17,6 +17,18 @@ namespace Lab01.Service.Services
             _unitOfWork = unitOfWork;
         }
 
+        public async Task AddAsync(NewsArticle entity)
+        {
+            await _unitOfWork.NewsArticle.AddAsync(entity);
+            await _unitOfWork.SaveChangeAsync();
+        }
+
+        public async Task DeleteAsync(NewsArticle entity)
+        {
+            await _unitOfWork.NewsArticle.DeleteAsync(entity);
+            await _unitOfWork.SaveChangeAsync();    
+        }
+
         public async Task<IEnumerable<NewsArticle>> GenerateReportAsync(DateTime starDate, DateTime endDate)
         {
            return await _unitOfWork.NewsArticle.GenerateReportAsync(starDate, endDate);
@@ -32,9 +44,20 @@ namespace Lab01.Service.Services
             return await _unitOfWork.NewsArticle.GetAllByStaffAsync(staffID);
         }
 
+        public async Task<NewsArticle?> GetByIdAsync(int id)
+        {
+            return await _unitOfWork.NewsArticle.GetByIdAsync(id);
+        }
+
         public async Task<IEnumerable<NewsArticle>> SearchNewsArticleAsync(string? title, int? categoryId, bool? isActive)
         {
             return await _unitOfWork.NewsArticle.SearchNewsArticleAsync(title, categoryId, isActive);
+        }
+
+        public async Task UpdateAsync(NewsArticle entity)
+        {
+            await _unitOfWork.NewsArticle.UpdateAsync(entity);
+            await _unitOfWork.SaveChangeAsync();
         }
     }
 }

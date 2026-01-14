@@ -84,9 +84,6 @@ namespace Lab01.Repository.Migrations
                     b.Property<string>("NewsTitle")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int?>("SystemAccountAccountID")
-                        .HasColumnType("int");
-
                     b.Property<int>("UpdatedById")
                         .HasColumnType("int");
 
@@ -95,8 +92,6 @@ namespace Lab01.Repository.Migrations
                     b.HasIndex("CategoryID");
 
                     b.HasIndex("CreatedById");
-
-                    b.HasIndex("SystemAccountAccountID");
 
                     b.HasIndex("UpdatedById");
 
@@ -187,10 +182,6 @@ namespace Lab01.Repository.Migrations
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
-                    b.HasOne("Repository.Models.SystemAccount", null)
-                        .WithMany("NewsArticles")
-                        .HasForeignKey("SystemAccountAccountID");
-
                     b.HasOne("Repository.Models.SystemAccount", "UpdatedBy")
                         .WithMany()
                         .HasForeignKey("UpdatedById")
@@ -233,11 +224,6 @@ namespace Lab01.Repository.Migrations
             modelBuilder.Entity("Repository.Models.NewsArticle", b =>
                 {
                     b.Navigation("NewsTag");
-                });
-
-            modelBuilder.Entity("Repository.Models.SystemAccount", b =>
-                {
-                    b.Navigation("NewsArticles");
                 });
 
             modelBuilder.Entity("Repository.Models.Tag", b =>

@@ -20,7 +20,7 @@ namespace Lab01.Repository.Implementations
         public UnitOfWork(FUNewsManagementSystemDBContext context) => _context = context;
         public ISystemAccountRepository SystemAccount => _systemAccount ??= new SystemAccountRepository(_context);
 
-        public ICategoryRepository Category => _category ??= new Cate;
+        public ICategoryRepository Category => _category ??= new CategoryRepository(_context);
 
         public INewsArticleRepository NewsArticle => new NewsArticleRepository(_context);
 
