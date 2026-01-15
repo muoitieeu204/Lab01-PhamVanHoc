@@ -1,7 +1,8 @@
 ﻿using Lab01.API.Responses;
+using Lab01.Service.DTOs;
 using Lab01.Service.IServices;
+using Lab01.Service.Mappers;
 using Microsoft.AspNetCore.Mvc;
-using Repository.Models;
 
 namespace Lab01.API.Controllers
 {
@@ -19,7 +20,7 @@ namespace Lab01.API.Controllers
         public async Task<IActionResult> GetAllAsync()
         {
             var response = await _categoryService.GetAllAsync();
-            if(response == null)
+            if(response == null || !response.Any())
             {
                 return NotFound(new ApiResponse
                 {
@@ -27,11 +28,13 @@ namespace Lab01.API.Controllers
                     Message = "Category not found"
                 });
             }
-            return Ok(new ApiResponse<IEnumerable<Category>>
+
+            var dtoResponse = CategoryMapper.ToDto(response);
+            return Ok(new ApiResponse<IEnumerable<CategoryDto>>
             {
                 IsSuccess = true,
-                Message = "Categories retrieve successfully",
-                Data = response
+                Message = "Categories retrieved successfully",
+                Data = dtoResponse
             });
         }
 
@@ -44,19 +47,21 @@ namespace Lab01.API.Controllers
                 return NotFound(new ApiResponse
                 {
                     IsSuccess = false,
-                    Message = "Categories not found"
+                    Message = "Category not found"
                 });
             }
-            return Ok(new ApiResponse<Category>
+
+            var dtoResponse = CategoryMapper.ToDto(response);
+            return Ok(new ApiResponse<CategoryDto>
             {
                 IsSuccess = true,
                 Message = "Category retrieved successfully",
-                Data = response
+                Data = dtoResponse
             });
         }
 
         [HttpPost]
-        public async Task<IActionResult> AddAsync([FromBody] Category entity)
+        public async Task<IActionResult> AddAsync([FromBody] CreateCategoryDto dto)
         {
             if (!ModelState.IsValid)
             {
@@ -66,22 +71,23 @@ namespace Lab01.API.Controllers
                     Message = "Invalid data"
                 });
             }
-             await _categoryService.AddAsync(entity);
-            return CreatedAtAction(
-                nameof(GetByIdAsync),
-                new {id = entity.CategoryID},
-                new ApiResponse<Category>
+
+            var entity = CategoryMapper.ToEntity(dto);
+            await _categoryService.AddAsync(entity);
+
+            var dtoResponse = CategoryMapper.ToDto(entity);
+            return Ok(new ApiResponse<CategoryDto>
             {
                 IsSuccess = true,
                 Message = "Category created successfully",
-                Data = entity
+                Data = dtoResponse
             });
         }
 
         [HttpPut("{id}")]
-        public async Task<IActionResult> UpdateAsync(int id, [FromBody] Category entity)
+        public async Task<IActionResult> UpdateAsync(int id, [FromBody] UpdateCategoryDto dto)
         {
-            if(id != entity.CategoryID)
+            if(id != dto.CategoryID)
             {
                 return BadRequest(new ApiResponse
                 {
@@ -100,7 +106,9 @@ namespace Lab01.API.Controllers
                 });
             }
 
+            var entity = CategoryMapper.ToEntity(dto);
             await _categoryService.UpdateAsync(entity);
+
             return Ok(new ApiResponse
             {
                 IsSuccess = true,
@@ -125,7 +133,7 @@ namespace Lab01.API.Controllers
             return Ok(new ApiResponse
             {
                 IsSuccess = true,
-                Message = "Category Delete successfully"
+                Message = "Category deleted successfully"
             });
 
         }

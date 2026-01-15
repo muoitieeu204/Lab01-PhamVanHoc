@@ -10,6 +10,9 @@
     <DockerServiceName>lab01.api</DockerServiceName>
   </PropertyGroup>
   <ItemGroup>
+    <None Include="API-cURL-Tests.md" />
+    <None Include="API-Fix-Summary.md" />
+    <None Include="API-Testing-Guide.md" />
     <None Include="docker-compose.override.yml">
       <DependentUpon>docker-compose.yml</DependentUpon>
     </None>
