@@ -106,8 +106,8 @@ namespace Lab01.API.Controllers
                 });
             }
 
-            var entity = CategoryMapper.ToEntity(dto);
-            await _categoryService.UpdateAsync(entity);
+            CategoryMapper.UpdateEntity(response,dto);
+            await _categoryService.UpdateAsync(response);
 
             return Ok(new ApiResponse
             {

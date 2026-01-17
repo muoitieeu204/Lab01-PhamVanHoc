@@ -1,4 +1,3 @@
-
 using Lab01.Repository;
 using Lab01.Repository.Implementations;
 using Lab01.Repository.Interfaces;
@@ -44,6 +43,18 @@ namespace API
                     options.JsonSerializerOptions.ReferenceHandler =
                         System.Text.Json.Serialization.ReferenceHandler.IgnoreCycles;
                 });
+
+            // Add this before builder.Build();
+            builder.Services.AddCors(options =>
+            {
+                options.AddPolicy("AllowAll", policy =>
+                {
+                    policy.AllowAnyOrigin()
+                          .AllowAnyHeader()
+                          .AllowAnyMethod();
+                });
+            });
+
             var app = builder.Build();  
 
             // Configure the HTTP request pipeline.
@@ -54,6 +65,9 @@ namespace API
             }
 
             app.UseHttpsRedirection();
+
+            // Add this after app.UseHttpsRedirection();
+            app.UseCors("AllowAll");
 
             app.UseAuthorization();
 

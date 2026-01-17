@@ -191,11 +191,8 @@ namespace Lab01.API.Controllers
                 });
             }
 
-            var entity = NewsArticleMapper.ToEntity(dto);
-            entity.CreatedById = existingArticle.CreatedById;
-            entity.CreatedDate = existingArticle.CreatedDate;
-
-            await _newsArticleService.UpdateAsync(entity);
+            NewsArticleMapper.UpdateEntity(existingArticle, dto);
+            await _newsArticleService.UpdateAsync(existingArticle);
 
             return Ok(new ApiResponse
             {

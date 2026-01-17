@@ -107,8 +107,8 @@ namespace Lab01.API.Controllers
               });
         }
 
-   var entity = SystemAccountMapper.ToEntity(dto);
-            await _userService.UpdateAsync(entity);
+    SystemAccountMapper.UpdateEntity(response,dto);
+            await _userService.UpdateAsync(response);
 
   return Ok(new ApiResponse
   {
