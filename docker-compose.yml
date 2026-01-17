@@ -4,3 +4,32 @@ services:
     build:
       context: .
       dockerfile: API/Dockerfile
+    ports:
+    - "5000:8080"
+    - "5001:8081"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+    depends_on:
+      - sqlserver
+    restart: on-failure
+    networks:
+    - funews-network
+
+  sqlserver:
+        image: "mcr.microsoft.com/mssql/server:2019-latest"
+        container_name: lab01.sql
+        ports:
+          - "1433:1433"
+        environment:
+          SA_PASSWORD: "H@c310509"
+          ACCEPT_EULA: "Y"
+        volumes:
+        - sqlvolumes:/var/opt/mssql
+        networks:
+        - funews-network
+networks:
+  funews-network:
+    driver: bridge
+
+volumes:
+  sqlvolumes:
