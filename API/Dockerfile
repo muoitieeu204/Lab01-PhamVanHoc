@@ -12,21 +12,21 @@ EXPOSE 8081
 FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
 ARG BUILD_CONFIGURATION=Release
 WORKDIR /src
-COPY ["API/Lab01.API.csproj", "API/"]
-COPY ["Service/Lab01.Service.csproj", "Service/"]
-COPY ["Repository/Lab01.Repository.csproj", "Repository/"]
-RUN dotnet restore "./API/Lab01.API.csproj"
+COPY ["API/PRN232.FUNewsManagementSystem.API.csproj", "API/"]
+COPY ["Service/PRN232.FUNewsManagementSystem.Service.csproj", "Service/"]
+COPY ["Repository/PRN232.FUNewsManagementSystem.Repository.csproj", "Repository/"]
+RUN dotnet restore "./API/PRN232.FUNewsManagementSystem.API.csproj"
 COPY . .
 WORKDIR "/src/API"
-RUN dotnet build "./Lab01.API.csproj" -c $BUILD_CONFIGURATION -o /app/build
+RUN dotnet build "./PRN232.FUNewsManagementSystem.API.csproj" -c $BUILD_CONFIGURATION -o /app/build
 
 # This stage is used to publish the service project to be copied to the final stage
 FROM build AS publish
 ARG BUILD_CONFIGURATION=Release
-RUN dotnet publish "./Lab01.API.csproj" -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false
+RUN dotnet publish "./PRN232.FUNewsManagementSystem.API.csproj" -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false
 
 # This stage is used in production or when running from VS in regular mode (Default when not using the Debug configuration)
 FROM base AS final
 WORKDIR /app
 COPY --from=publish /app/publish .
-ENTRYPOINT ["dotnet", "Lab01.API.dll"]
+ENTRYPOINT ["dotnet", "PRN232.FUNewsManagementSystem.API.dll"]

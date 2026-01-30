@@ -43,7 +43,7 @@ namespace Lab01.Repository.Implementations
                 .ToListAsync();
         }
 
-        public async Task<NewsArticle> GetAllByStaffAsync(int staffID)
+        public async Task<NewsArticle?> GetAllByStaffIdAsync(int staffID)
         {
             var articles = await _dbSet
                 .Include(n => n.Category)
@@ -51,7 +51,7 @@ namespace Lab01.Repository.Implementations
                 .Include(n => n.UpdatedBy)
                 .Where(a => a.CreatedById == staffID)
                 .FirstOrDefaultAsync();
-            if (articles == null) throw new InvalidOperationException($"No article found for staff ID: {staffID} ");
+            if (articles == null) return null;
             return articles;
         }
 

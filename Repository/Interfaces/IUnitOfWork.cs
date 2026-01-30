@@ -1,4 +1,4 @@
-﻿using Repository.Models;
+﻿    using Repository.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -12,8 +12,8 @@ namespace Lab01.Repository.Interfaces
         public ISystemAccountRepository SystemAccount { get;} 
         public ICategoryRepository Category { get;}
         public INewsArticleRepository NewsArticle {  get;}
-        public IGenericRepository<NewsTag> NewsTag {  get;}
-        public IGenericRepository<Tag> Tag {  get;}
+        public INewsTagRepository NewsTag {  get;}
+        public ITagRepository Tag {  get;}
 
         Task<int> SaveChangeAsync();
 

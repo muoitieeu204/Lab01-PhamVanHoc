@@ -7,7 +7,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Repository\Lab01.Repository.csproj" />
+    <ProjectReference Include="..\Repository\PRN232.FUNewsManagementSystem.Repository.csproj" />
   </ItemGroup>
 
 </Project>

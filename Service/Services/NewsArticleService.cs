@@ -41,7 +41,7 @@ namespace Lab01.Service.Services
 
         public async Task<NewsArticle> GetAllByStaffAsync(int staffID)
         {
-            return await _unitOfWork.NewsArticle.GetAllByStaffAsync(staffID);
+            return await _unitOfWork.NewsArticle.GetAllByStaffIdAsync(staffID);
         }
 
         public async Task<NewsArticle?> GetByIdAsync(int id)

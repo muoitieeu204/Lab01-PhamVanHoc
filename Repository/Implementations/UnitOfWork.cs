@@ -14,29 +14,27 @@ namespace Lab01.Repository.Implementations
         private ISystemAccountRepository _systemAccount;
         private ICategoryRepository _category;
         private INewsArticleRepository _newsArticle;
-        private IGenericRepository<NewsTag> _newsTag;
-        private IGenericRepository<Tag> _tag;
+        private INewsTagRepository _newsTag;
+        private ITagRepository _tag;
 
         public UnitOfWork(FUNewsManagementSystemDBContext context) => _context = context;
         public ISystemAccountRepository SystemAccount => _systemAccount ??= new SystemAccountRepository(_context);
 
         public ICategoryRepository Category => _category ??= new CategoryRepository(_context);
+        public INewsArticleRepository NewsArticle => _newsArticle ??= new NewsArticleRepository(_context);
 
-        public INewsArticleRepository NewsArticle => new NewsArticleRepository(_context);
+        public INewsTagRepository NewsTag => _newsTag ??= new NewsTagRepository(_context);
 
-        public IGenericRepository<NewsTag> NewsTag => new GenericRepository<NewsTag>(_context);
-
-        public IGenericRepository<Tag> Tag => new GenericRepository<Tag>(_context);
+        public ITagRepository Tag => _tag ??= new TagRepository(_context);
 
         public void Dispose() // tắt, xóa UnitOfWork
         {
             _context.Dispose();
             GC.SuppressFinalize(this); // học tìm hiểu thêm
         }
-
         public async Task<int> SaveChangeAsync()
         {
-            return await _context.SaveChangesAsync(); 
+            return await _context.SaveChangesAsync();
         }
     }
 }

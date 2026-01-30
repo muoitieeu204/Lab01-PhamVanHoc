@@ -12,8 +12,8 @@ using Repository.Models;
 namespace Lab01.Repository.Migrations
 {
     [DbContext(typeof(FUNewsManagementSystemDBContext))]
-    [Migration("20260115054947_init")]
-    partial class init
+    [Migration("20260119023418_initMigrate")]
+    partial class initMigrate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)

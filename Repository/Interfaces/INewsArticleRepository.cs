@@ -11,7 +11,7 @@ namespace Lab01.Repository.Interfaces
     {
         Task<IEnumerable<NewsArticle>> GetAllByActiveAsync(bool status);
         Task<IEnumerable<NewsArticle>> SearchNewsArticleAsync(string? title, int? categoryId, bool? isActive);
-        Task<NewsArticle> GetAllByStaffAsync(int staffID);
+        Task<NewsArticle?> GetAllByStaffIdAsync(int staffID);
         Task<IEnumerable<NewsArticle>> GenerateReportAsync(DateTime starDate, DateTime endDate);
     }
 }

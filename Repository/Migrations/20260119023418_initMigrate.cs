@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace Lab01.Repository.Migrations
 {
     /// <inheritdoc />
-    public partial class init : Migration
+    public partial class initMigrate : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
