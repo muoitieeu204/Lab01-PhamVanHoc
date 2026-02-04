@@ -1,4 +1,5 @@
-﻿using System;
+﻿using PRN232.FUNewsManagementSystem.Service.DTOs;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -8,7 +9,7 @@ namespace PRN232.FUNewsManagementSystem.Service.IServices
 {
     public interface IAuthService
     {
-        Task<RegisterResponseDTO?> RegisterAsync(CreateUserDTO request);
+        Task<RegisterResponseDTO?> RegisterAsync(CreateSystemAccountDTO request);
         Task<LoginResponseDTO?> LoginAsync(LoginDTO request);
     }
 }

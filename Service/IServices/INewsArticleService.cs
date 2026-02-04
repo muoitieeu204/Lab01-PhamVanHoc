@@ -14,10 +14,17 @@ namespace Lab01.Service.IServices
         Task AddAsync(NewsArticle entity);
         Task UpdateAsync(NewsArticle entity);
         Task DeleteAsync(NewsArticle entity);
-        public Task<IEnumerable<NewsArticle>> GenerateReportAsync(DateTime starDate, DateTime endDate);
-        public Task<IEnumerable<NewsArticle>> GetAllByActiveAsync(bool status);
-        public Task<NewsArticle> GetAllByStaffAsync(int staffID);
-        public Task<IEnumerable<NewsArticle>> SearchNewsArticleAsync(string? title, int? categoryId, bool? isActive);
-
+        Task<IEnumerable<NewsArticle>> GenerateReportAsync(DateTime starDate, DateTime endDate);
+        Task<IEnumerable<NewsArticle>> GetAllByActiveAsync(bool status);
+        Task<NewsArticle> GetAllByStaffAsync(int staffID);
+        Task<IEnumerable<NewsArticle>> SearchNewsArticleAsync(string? title, int? categoryId, bool? isActive);
+        Task<(IEnumerable<NewsArticle> Items, int TotalCount)> SearchNewsArticlePagedAsync(
+          string? title,
+         int? categoryId,
+            bool? isActive,
+       int page,
+            int pageSize,
+          string? sortBy = null,
+            bool isDescending = false);
     }
 }

@@ -19,5 +19,8 @@ namespace PRN232.FUNewsManagementSystem.Service.DTOs
         [Required]
         [MinLength(5)]
         public string? AccountPassword { get; set; }
+
+        [Required]
+        public int Role {  get; set; }
     }
 }

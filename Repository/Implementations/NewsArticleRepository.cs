@@ -81,5 +81,57 @@ namespace Lab01.Repository.Implementations
             var articles = await query.ToListAsync();
             return articles;
         }
+
+        public async Task<(IEnumerable<NewsArticle> Items, int TotalCount)> SearchNewsArticlePagedAsync(
+            string? title,
+            int? categoryId,
+            bool? isActive,
+            int page,
+            int pageSize,
+            string? sortBy = null,
+            bool isDescending = false)
+        {
+            var query = _dbSet
+                .Include(n => n.Category)
+                .Include(n => n.CreatedBy)
+                .Include(n => n.UpdatedBy)
+                .AsQueryable();
+
+            // Apply filters
+            if (!string.IsNullOrEmpty(title))
+            {
+                query = query.Where(a => a.NewsTitle.Contains(title));
+            }
+
+            if (categoryId.HasValue)
+            {
+                query = query.Where(a => a.CategoryID == categoryId.Value);
+            }
+
+            if (isActive.HasValue)
+            {
+                query = query.Where(a => a.NewsStatus == isActive.Value);
+            }
+
+            // Get total count
+            var totalCount = await query.CountAsync();
+
+            // Apply sorting
+            query = sortBy?.ToLower() switch
+            {
+                "title" => isDescending ? query.OrderByDescending(n => n.NewsTitle) : query.OrderBy(n => n.NewsTitle),
+                "date" => isDescending ? query.OrderByDescending(n => n.CreatedDate) : query.OrderBy(n => n.CreatedDate),
+                "category" => isDescending ? query.OrderByDescending(n => n.Category.CategoryName) : query.OrderBy(n => n.Category.CategoryName),
+                _ => query.OrderByDescending(n => n.CreatedDate)
+            };
+
+            // Apply pagination
+            var items = await query
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
+                .ToListAsync();
+
+            return (items, totalCount);
+        }
     }
 }

@@ -10,10 +10,14 @@
     <DockerServiceName>lab01.api</DockerServiceName>
   </PropertyGroup>
   <ItemGroup>
+    <None Include="API_TESTING_GUIDE.md" />
     <None Include="docker-compose.override.yml">
       <DependentUpon>docker-compose.yml</DependentUpon>
     </None>
     <None Include="docker-compose.yml" />
     <None Include=".dockerignore" />
+    <None Include="LAB2_COMPLIANCE_CHECKLIST.md" />
+    <None Include="LAB2_IMPLEMENTATION_SUMMARY.md" />
+    <None Include="PROJECT_COMPLETION_SUMMARY.md" />
   </ItemGroup>
 </Project>

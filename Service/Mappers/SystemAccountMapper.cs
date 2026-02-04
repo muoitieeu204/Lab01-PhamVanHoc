@@ -1,4 +1,5 @@
 using Lab01.Service.DTOs;
+using Microsoft.AspNetCore.Identity;
 using PRN232.FUNewsManagementSystem.Service.DTOs;
 using Repository.Models;
 
@@ -22,26 +23,13 @@ namespace Lab01.Service.Mappers
             return accounts.Select(ToDto);
         }
 
-        public static SystemAccount ToEntity(CreateSystemAccountDTO dto)
-        {
-            return new SystemAccount
-            {
-                AccountName = dto.AccountName,
-                Email = dto.Email,
-                Role = dto.Role,
-                AccountPassword = dto.AccountPassword
-            };
-        }
-
         public static SystemAccount ToEntity(UpdateSystemAccountDTO dto)
         {
             return new SystemAccount
             {
-                AccountID = dto.AccountID,
                 AccountName = dto.AccountName,
                 Email = dto.Email,
-                Role = dto.Role,
-                AccountPassword = dto.AccountPassword
+                Role = dto.Role
             };
         }
 
@@ -52,7 +40,8 @@ namespace Lab01.Service.Mappers
             entity.Role = dto.Role;
             if (!string.IsNullOrEmpty(dto.AccountPassword))
             {
-                entity.AccountPassword = dto.AccountPassword;
+                var passwordHasher = new PasswordHasher<SystemAccount>();
+                entity.PasswordHash = passwordHasher.HashPassword(entity, dto.AccountPassword);
             }
         }
     }

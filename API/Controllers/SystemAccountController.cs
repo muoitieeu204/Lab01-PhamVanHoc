@@ -4,11 +4,13 @@ using Lab01.Service.IServices;
 using Lab01.Service.Mappers;
 using Microsoft.AspNetCore.Mvc;
 using PRN232.FUNewsManagementSystem.Service.DTOs;
+using Microsoft.AspNetCore.Authorization;
 
 namespace Lab01.API.Controllers
 {
     [ApiController]
-    [Route("api/systemaccount")]
+    [Route("api/systemaccounts")]
+    [Authorize]
     public class SystemAccountController : ControllerBase
     {
         private readonly IUserService _userService;
@@ -19,7 +21,6 @@ namespace Lab01.API.Controllers
         }
 
         [HttpGet]
-        [Route("/api/systemaccounts")]
         public async Task<IActionResult> GetAllAsync()
         {
             var response = await _userService.GetAllAccountsAsync();
@@ -60,30 +61,6 @@ namespace Lab01.API.Controllers
             {
                 IsSuccess = true,
                 Message = "System account retrieved successfully",
-                Data = dtoResponse
-            });
-        }
-
-        [HttpPost]
-        public async Task<IActionResult> AddAsync([FromBody] CreateSystemAccountDTO dto)
-        {
-            if (!ModelState.IsValid)
-            {
-                return BadRequest(new ApiResponse
-                {
-                    IsSuccess = false,
-                    Message = "Invalid data"
-                });
-            }
-
-            var entity = SystemAccountMapper.ToEntity(dto);
-            await _userService.AddAsync(entity);
-
-            var dtoResponse = SystemAccountMapper.ToDto(entity);
-            return Ok(new ApiResponse<SystemAccountDto>
-            {
-                IsSuccess = true,
-                Message = "System account created successfully",
                 Data = dtoResponse
             });
         }

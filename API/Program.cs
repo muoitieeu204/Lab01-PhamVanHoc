@@ -5,7 +5,13 @@ using Lab01.Service.IServices;
 using Lab01.Service.Services;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi.Models;
+using PRN232.FUNewsManagementSystem.Service.IServices;
+using PRN232.FUNewsManagementSystem.Service.Services;
 using Repository.Models;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.IdentityModel.Tokens;
+using System.Text;
+using PRN232.FUNewsManagementSystem.API.Middlewares;
 
 namespace API
 {
@@ -18,6 +24,7 @@ namespace API
             builder.Services.AddControllers();
             // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
             builder.Services.AddEndpointsApiExplorer();
+            
             // Configure Swagger to support JWT authentication
             builder.Services.AddSwaggerGen(options =>
             {
@@ -48,9 +55,33 @@ namespace API
             });
 
             //Register DBContext
-            var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+            var connectionString = builder.Configuration.GetConnectionString("LocalDbConnection");
             builder.Services.AddDbContext<FUNewsManagementSystemDBContext>(options =>
-                options.UseSqlServer(connectionString));
+options.UseSqlServer(connectionString));
+
+            // Configure JWT Authentication
+            builder.Services.AddAuthentication(options =>
+                {
+                    options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
+                    options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
+                })
+                .AddJwtBearer(options =>
+                {
+                    options.TokenValidationParameters = new TokenValidationParameters
+                    {
+                        ValidateIssuerSigningKey = true,
+                        IssuerSigningKey = new SymmetricSecurityKey(
+                            Encoding.UTF8.GetBytes(builder.Configuration["AppSettings:Token"]!)),
+                        ValidateIssuer = true,
+                        ValidIssuer = builder.Configuration["AppSettings:Issuer"],
+                        ValidateAudience = true,
+                        ValidAudience = builder.Configuration["AppSettings:Audience"],
+                        ValidateLifetime = true,
+                        ClockSkew = TimeSpan.Zero
+                    };
+                });
+
+            builder.Services.AddAuthorization();
 
             // Register Repository Layer
             builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
@@ -62,6 +93,7 @@ namespace API
             builder.Services.AddScoped<ICategoryService, CategoryService>();
             builder.Services.AddScoped<IUserService, UserService>();
             builder.Services.AddScoped<INewsArticleService, NewsArticleService>();
+            builder.Services.AddScoped<IAuthService, AuthService>();
             
 
             // Configure JSON to handle circular references
@@ -85,10 +117,13 @@ namespace API
 
             var app = builder.Build();  
 
-            // Configure the HTTP request pipeline.
-            if (app.Environment.IsDevelopment())
-            {
-                app.UseSwagger();
+            // Add Global Exception Handler Middleware
+ app.UseMiddleware<GlobalExceptionHandlerMiddleware>();
+
+ // Configure the HTTP request pipeline.
+         if (app.Environment.IsDevelopment())
+      {
+   app.UseSwagger();
                 app.UseSwaggerUI();
             }
 
@@ -97,6 +132,7 @@ namespace API
             // Add this after app.UseHttpsRedirection();
             app.UseCors("AllowAll");
 
+            app.UseAuthentication();
             app.UseAuthorization();
 
 

@@ -54,6 +54,19 @@ namespace Lab01.Service.Services
             return await _unitOfWork.NewsArticle.SearchNewsArticleAsync(title, categoryId, isActive);
         }
 
+        public async Task<(IEnumerable<NewsArticle> Items, int TotalCount)> SearchNewsArticlePagedAsync(
+            string? title,
+            int? categoryId,
+            bool? isActive,
+            int page,
+            int pageSize,
+            string? sortBy = null,
+            bool isDescending = false)
+        {
+            return await _unitOfWork.NewsArticle.SearchNewsArticlePagedAsync(
+                title, categoryId, isActive, page, pageSize, sortBy, isDescending);
+        }
+
         public async Task UpdateAsync(NewsArticle entity)
         {
             await _unitOfWork.NewsArticle.UpdateAsync(entity);

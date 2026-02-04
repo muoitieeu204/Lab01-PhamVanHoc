@@ -3,6 +3,7 @@ using Lab01.Service.DTOs;
 using Lab01.Service.IServices;
 using Lab01.Service.Mappers;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 
 namespace Lab01.API.Controllers
 {
@@ -20,7 +21,7 @@ namespace Lab01.API.Controllers
         public async Task<IActionResult> GetAllAsync()
         {
             var response = await _categoryService.GetAllAsync();
-            if(response == null || !response.Any())
+            if (response == null || !response.Any())
             {
                 return NotFound(new ApiResponse
                 {
@@ -61,6 +62,7 @@ namespace Lab01.API.Controllers
         }
 
         [HttpPost]
+        [Authorize]
         public async Task<IActionResult> AddAsync([FromBody] CreateCategoryDto dto)
         {
             if (!ModelState.IsValid)
@@ -85,9 +87,10 @@ namespace Lab01.API.Controllers
         }
 
         [HttpPut("{id}")]
+        [Authorize]
         public async Task<IActionResult> UpdateAsync(int id, [FromBody] UpdateCategoryDto dto)
         {
-            if(id != dto.CategoryID)
+            if (id != dto.CategoryID)
             {
                 return BadRequest(new ApiResponse
                 {
@@ -97,7 +100,7 @@ namespace Lab01.API.Controllers
             }
 
             var response = await _categoryService.GetByIdAsync(id);
-            if( response == null)
+            if (response == null)
             {
                 return NotFound(new ApiResponse
                 {
@@ -106,7 +109,7 @@ namespace Lab01.API.Controllers
                 });
             }
 
-            CategoryMapper.UpdateEntity(response,dto);
+            CategoryMapper.UpdateEntity(response, dto);
             await _categoryService.UpdateAsync(response);
 
             return Ok(new ApiResponse
@@ -117,6 +120,7 @@ namespace Lab01.API.Controllers
         }
 
         [HttpDelete("{id}")]
+        [Authorize]
         public async Task<IActionResult> DeleteAsync(int id)
         {
             var response = await _categoryService.GetByIdAsync(id);
